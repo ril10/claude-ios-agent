@@ -4,6 +4,16 @@ A pre-configured [Claude Code](https://claude.ai/claude-code) agent for iOS and 
 
 Gives Claude Code a set of rules, patterns, and best practices for building Swift apps with clean architecture.
 
+## Install
+
+Run this in your Xcode project root:
+
+```bash
+curl -o CLAUDE.md https://raw.githubusercontent.com/ril10/claude-ios-agent/main/CLAUDE.md
+```
+
+That's it. Claude Code reads `CLAUDE.md` automatically when you open the project.
+
 ## What's Inside
 
 - **MVVM with Input/Output pattern** - ViewModels use `send(_ input:)` events and `@Published` state
@@ -13,39 +23,33 @@ Gives Claude Code a set of rules, patterns, and best practices for building Swif
 - **Git workflow** - conventional commits, feature branches
 - **Code quality rules** - no force unwraps, no singletons, no over-engineering
 
-## Quick Start
+## Requirements
 
-### Option 1: Copy CLAUDE.md to your project
+[Claude Code](https://claude.ai/claude-code) installed:
 
 ```bash
-curl -o CLAUDE.md https://raw.githubusercontent.com/ril10/claude-ios-agent/main/CLAUDE.md
+npm install -g @anthropic-ai/claude-code
 ```
 
-Drop it in the root of your Xcode project. Claude Code will pick it up automatically.
+## Usage
 
-### Option 2: Clone and symlink
+```bash
+cd /path/to/your/ios-project
+claude
+```
+
+Claude Code will follow the rules from `CLAUDE.md` automatically.
+
+## Auto-update (optional)
+
+If you want to always get the latest version:
 
 ```bash
 git clone https://github.com/ril10/claude-ios-agent.git ~/.claude-ios-agent
 ln -s ~/.claude-ios-agent/CLAUDE.md /path/to/your/project/CLAUDE.md
 ```
 
-This way you get updates with `git pull`.
-
-## Usage
-
-1. Install [Claude Code](https://claude.ai/claude-code) if you haven't:
-   ```bash
-   npm install -g @anthropic-ai/claude-code
-   ```
-
-2. Open your project folder:
-   ```bash
-   cd /path/to/your/ios-project
-   claude
-   ```
-
-3. Claude Code will read `CLAUDE.md` and follow the rules automatically. No extra configuration needed.
+Then just `cd ~/.claude-ios-agent && git pull` to update.
 
 ## What Claude Will Do
 
